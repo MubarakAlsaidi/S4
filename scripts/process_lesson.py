@@ -10,7 +10,7 @@ from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 CHUNK_SECONDS = 2400  # تقسيم الدروس التي تتجاوز 40 دقيقة (2400 ثانية)
 STATE_FILE = "processed_lessons.json"
 TRANSCRIPTS_DIR = "transcripts"
