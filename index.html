@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فهرس دروس شرح «[اسم الكتاب]»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --bg-featured: #F6F0E3;
+      --navy-deep: #1B365D;
+      --gold-muted: #B89342;
+      --gold-light: #DFC994;
+      --text-main: #2A2A2A;
+      --text-muted: #5A5A5A;
+      --border-subtle: #E2D9C5;
+      --shadow-hover: 0 4px 14px rgba(27, 54, 93, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-paper: #12151C;
+      --bg-card: #1A1F29;
+      --bg-featured: #2A251B;
+      --navy-deep: #90B4E8;
+      --gold-muted: #D4AE5C;
+      --gold-light: #6E592C;
+      --text-main: #E5E2DA;
+      --text-muted: #A4A9B4;
+      --border-subtle: #2F3746;
+      --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      max-width: 680px;
+      margin: 36px auto;
+      padding: 0 20px;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .theme-btn {
+      background-color: var(--bg-card);
+      color: var(--navy-deep);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold-muted);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      color: var(--navy-deep);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    h2 {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.25rem;
+      color: var(--navy-deep);
+      border-bottom: 1px solid var(--gold-light);
+      padding-bottom: 6px;
+      margin: 32px 0 16px 0;
+      font-weight: 700;
+    }
+
+    .treatises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 12px;
+    }
+
+    a.card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      padding: 15px 12px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    a.card:hover {
+      border-color: var(--gold-muted);
+      color: var(--navy-deep);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    a.card.featured {
+      border-color: var(--gold-light);
+      border-right: 4px solid var(--gold-muted);
+      background-color: var(--bg-featured);
+    }
+
+    .title {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button type="button" class="theme-btn" id="btnTheme" onclick="toggleTheme()">الوضع الليلي ☾</button>
+  </div>
+
+  <header>
+    <h1>فهرس دروس شرح «[اسم الكتاب]»</h1>
+    <p>[اسم المؤلف] • شرح: [اسم المحاضر]</p>
+  </header>
+
+  <section id="matnSection">
+    <h2>المتن الرئيسي</h2>
+    <div class="treatises-grid" id="matnContainer"></div>
+  </section>
+
+  <section>
+    <h2 id="lessonsHeading">الدروس</h2>
+    <div class="lessons-grid" id="lessons"></div>
+  </section>
+
+  <section id="treatisesSection">
+    <h2 id="treatisesHeading">رسائل وملحقات</h2>
+    <div class="treatises-grid" id="treatises"></div>
+  </section>
+
+  <script>
+    // ==========================================
+    // إعدادات السلسلة (عدّل هذه البيانات فقط)
+    // ==========================================
+    const CONFIG = {
+      fallbackLessons: 15, // يُستخدم فقط عند فتح الملف محلياً على جهازك دون إنترنت
+      maxCheck: 200,       // أقصى عدد دروس يفحصه تلقائياً على GitHub Pages
+      matn: {
+        show: true,        // اجعلها false لإخفاء قسم المتن الرئيسي
+        title: "[اسم المتن كاملاً]",
+        slug: "[matn-slug]" // اسم ملف المتن بدون .html
+      },
+      treatises: [
+        // أضف الرسائل الملحقة هنا، أو اترك المصفوفة فارغة [] ليختفي القسم تلقائياً:
+        // { title: "عنوان الرسالة الأولى", slug: "risalah-1" },
+        // { title: "عنوان الرسالة الثانية", slug: "risalah-2" }
+      ]
+    };
+
+    // 1. عرض المتن الرئيسي
+    const matnSection = document.getElementById('matnSection');
+    if (!CONFIG.matn.show) {
+      matnSection.style.display = 'none';
+    } else {
+      document.getElementById('matnContainer').innerHTML = `
+        <a class="card featured" href="${CONFIG.matn.slug}.html">
+          <span class="title">${CONFIG.matn.title}</span>
+        </a>
+      `;
+    }
+
+    // 2. الفحص التلقائي لعدد الدروس المرفوعة على GitHub
+    const lessonsContainer = document.getElementById('lessons');
+    const lessonsHeading = document.getElementById('lessonsHeading');
+
+    function renderLessons(count) {
+      lessonsContainer.innerHTML = '';
+      lessonsHeading.textContent = `الدروس (${count})`;
+      for (let i = 1; i <= count; i++) {
+        const fileNum = String(i).padStart(2, '0');
+        const link = document.createElement('a');
+        link.className = 'card';
+        link.href = `${fileNum}.html`;
+        link.innerHTML = `<span class="title">الدرس ${fileNum}</span>`;
+        lessonsContainer.appendChild(link);
+      }
+    }
+
+    async function autoDetectLessons() {
+      if (!window.location.protocol.startsWith('http')) {
+        renderLessons(CONFIG.fallbackLessons);
+        return;
+      }
+
+      lessonsHeading.textContent = 'الدروس (...)';
+      let count = 0;
+
+      for (let i = 1; i <= CONFIG.maxCheck; i++) {
+        const fileNum = String(i).padStart(2, '0');
+        try {
+          const res = await fetch(`${fileNum}.html`, { method: 'HEAD', cache: 'no-store' });
+          if (res.ok) {
+            count++;
+          } else {
+            break;
+          }
+        } catch (_) {
+          break;
+        }
+      }
+
+      renderLessons(count > 0 ? count : CONFIG.fallbackLessons);
+    }
+
+    autoDetectLessons();
+
+    // 3. عرض الرسائل والملحقات
+    const treatisesSection = document.getElementById('treatisesSection');
+    if (CONFIG.treatises.length === 0) {
+      treatisesSection.style.display = 'none';
+    } else {
+      document.getElementById('treatisesHeading').textContent = `رسائل وملحقات (${CONFIG.treatises.length})`;
+      const treatisesContainer = document.getElementById('treatises');
+      CONFIG.treatises.forEach(item => {
+        const link = document.createElement('a');
+        link.className = 'card';
+        link.href = `${item.slug}.html`;
+        link.innerHTML = `<span class="title">${item.title}</span>`;
+        treatisesContainer.appendChild(link);
+      });
+    }
+
+    // 4. مزامنة الوضع الليلي مع صفحات الدروس
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('btnTheme');
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        try { localStorage.setItem('lessonTheme', 'light'); } catch (_) {}
+        btn.textContent = 'الوضع الليلي ☾';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('lessonTheme', 'dark'); } catch (_) {}
+        btn.textContent = 'الوضع النهاري ☀';
+      }
+    }
+
+    try {
+      if (localStorage.getItem('lessonTheme') === 'dark') toggleTheme();
+    } catch (_) {}
+  </script>
+
+</body>
+</html>
